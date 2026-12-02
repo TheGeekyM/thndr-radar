@@ -83,7 +83,7 @@ Your data is stored in `~/.config/thndr-radar` (Linux) or `%APPDATA%\ThndrRadar`
 
 ### Requirements
 
-- Linux desktop (tested on GNOME), with Google Chrome or Chromium for the app window
+- Linux desktop (tested on GNOME) or macOS, with Google Chrome, Chromium or Edge for the app window (otherwise it opens in your default browser)
 - Node.js 20+, git
 - A Thndr account. The underlying ThndrX web platform requires a *Thndr Trader* subscription.
 
@@ -92,7 +92,7 @@ Your data is stored in `~/.config/thndr-radar` (Linux) or `%APPDATA%\ThndrRadar`
 ```sh
 git clone https://github.com/TheGeekyM/thndr-radar
 cd thndr-radar
-./setup.sh      # builds the thndr CLI into vendor/ and adds "Thndr Radar" to your app menu
+./setup.sh      # builds the thndr CLI into vendor/ and adds "Thndr Radar" to your app menu (macOS: ~/Applications)
 ./start.sh      # or open it from the app menu
 ```
 
@@ -105,7 +105,7 @@ Google/Apple sign-in accounts can paste a browser session instead.
 The server keeps running after you close the window, so alerts keep coming. Stop it with:
 
 ```sh
-kill $(ss -ltnp 'sport = :7777' | grep -o 'pid=[0-9]*' | cut -d= -f2)
+./start.sh --stop
 ```
 
 ## Telegram (optional)

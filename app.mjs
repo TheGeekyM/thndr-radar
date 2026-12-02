@@ -520,7 +520,8 @@ function openWindow() {
   const win = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean)
     .flatMap((d) => [join(d, 'Microsoft/Edge/Application/msedge.exe'), join(d, 'Google/Chrome/Application/chrome.exe')]);
   const nix = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium'];
-  const browser = (process.platform === 'win32' ? win : nix).find((p) => existsSync(p));
+  const mac = ['Google Chrome.app/Contents/MacOS/Google Chrome', 'Chromium.app/Contents/MacOS/Chromium', 'Microsoft Edge.app/Contents/MacOS/Microsoft Edge'].map((a) => `/Applications/${a}`);
+  const browser = ({ win32: win, darwin: mac }[process.platform] ?? nix).find((p) => existsSync(p));
   const run = (cmd, a) => spawn(cmd, a, { detached: true, stdio: 'ignore', windowsHide: false }).on('error', () => {}).unref();
   if (browser) run(browser, args);
   else if (process.platform === 'win32') run('cmd', ['/c', 'start', '', url]);
